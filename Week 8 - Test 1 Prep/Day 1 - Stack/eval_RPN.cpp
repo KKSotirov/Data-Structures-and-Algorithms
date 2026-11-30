@@ -13,13 +13,12 @@ bool isOp(const char ch)
     return (ch == '+') || (ch == '-') || (ch == '*') || (ch == '/');
 }
 
-double eval(const int right, const int left, const char op)
+int eval(const int right, const int left, const char op)
 {
     switch (op)
     {
     case '+':
         return right + left;
-
     case '-':
         return left - right;
     case '*':
