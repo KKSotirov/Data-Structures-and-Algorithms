@@ -1,6 +1,6 @@
 #include <iostream>
 #include <stack>
-#include <cstring>
+#include <string>
 
 bool isOpening(const char ch)
 {
