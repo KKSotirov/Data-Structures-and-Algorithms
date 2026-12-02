@@ -2,7 +2,7 @@
 #include <string>
 #include <stack>
 #include <stdexcept>
-#include "eval_Rpn_hard.cpp"
+#include "eval_RPN_hard.hpp"
 
 int calcPrio(const char op)
 {
@@ -67,8 +67,13 @@ std::string advancedShuntingYard(const std::string &expr)
         // CASE 4: Closing bracket ~~> Write everything until '(' is reached
         else if (expr[i] == ')')
         {
-            while (!ops.empty() && ops.top() != '(')
+            while (!ops.empty())
+            {
+                if (ops.top() == '(')
+                    throw std::invalid_argument("Unclosed bracket!");
+
                 emitOp(ops, result);
+            }
 
             if (ops.empty())
                 throw std::invalid_argument("Invalid expression!");
