@@ -131,13 +131,13 @@ int evaluateHardRPN(const std::string &expression)
 int main()
 {
     std::string expression1{"73 10 * 73 /"};
-    std::cout << "Evaluation = " << evaluateHardRPN(expression1) << "\n";
+    std::cout << "Evaluation 1 = " << evaluateHardRPN(expression1) << "\n";
 
     std::string expression2{"-12 3 *"};
-    std::cout << "Evaluation = " << evaluateHardRPN(expression2) << "\n";
+    std::cout << "Evaluation 2 = " << evaluateHardRPN(expression2) << "\n";
 
     std::string expression3{"5 2 / 4 *"};
-    std::cout << "Evaluation = " << evaluateHardRPN(expression3) << "\n";
+    std::cout << "Evaluation 3 = " << evaluateHardRPN(expression3) << "\n";
 
     return 0;
 }

@@ -68,9 +68,8 @@ std::string shuntingYard(const std::string &expr)
         else if (it == ')')
         {
             while (!ops.empty() && ops.top() != '(')
-            {
                 emitOp(ops, result);
-            }
+
             if (ops.empty())
                 throw std::invalid_argument("Invalid expression!");
 
