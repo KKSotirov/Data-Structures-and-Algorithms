@@ -1,6 +1,3 @@
-#include <iostream>
-#include <stdexcept>
-
 struct Node
 {
     int data;
@@ -30,20 +27,15 @@ void initHead(Node *&newHead, Node *&first, Node *&second)
 
 Node *mergeSorted(Node *first, Node *second)
 {
-    // Edge case -> two empty lists
-    if (!first && !second)
-        return nullptr;
-
     // Edge case -> one list is empty ~> return the other
     if (!first)
         return second;
     if (!second)
         return first;
 
-    //  Valid case
     Node *newHead = nullptr;
-    // (first->data < second->data) ? newHead = first  : newHead = second;
     initHead(newHead, first, second);
+
     Node *newIt = newHead;
 
     while (first && second)
@@ -57,10 +49,7 @@ Node *mergeSorted(Node *first, Node *second)
             appendNode(newIt, second);
     }
 
-    if (first)
-        newIt->next = first;
-    else
-        newIt->next = second;
+    newIt->next = first ? first : second;
 
     return newHead;
 }
